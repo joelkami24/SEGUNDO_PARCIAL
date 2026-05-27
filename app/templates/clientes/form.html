@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if cliente %}Editar Cliente{% else %}Nuevo Cliente{% endif %} - TechBol
+{% endblock %}
+
+{% block content %}
+<h2>{% if cliente %}Editar Cliente{% else %}Nuevo Cliente{% endif %}</h2>
+<hr>
+
+<form method="POST" action="{% if cliente %}{{ url_for('clientes.editar', id=cliente.id) }}{% else %}{{ url_for('clientes.nuevo') }}{% endif %}">
+    <div class="mb-3">
+        <label for="nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" id="nombre" name="nombre"
+               value="{{ cliente.nombre if cliente else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="telefono" class="form-label">Telefono</label>
+        <input type="text" class="form-control" id="telefono" name="telefono"
+               value="{{ cliente.telefono if cliente else '' }}">
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="{{ url_for('clientes.index') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - TechBol{% endblock %}
+
+{% block content %}
+<h2>Sistema de Gestión - TechBol</h2>
+<hr>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Clientes</h5>
+                <p class="card-text display-6">{{ total_clientes }}</p>
+                <a href="{{ url_for('clientes.index') }}" class="btn btn-primary">Ver Clientes</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Productos</h5>
+                <p class="card-text display-6">{{ total_productos }}</p>
+                <a href="{{ url_for('productos.index') }}" class="btn btn-success">Ver Productos</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Pedidos</h5>
+                <p class="card-text display-6">{{ total_pedidos }}</p>
+                <a href="{{ url_for('pedidos.index') }}" class="btn btn-warning">Ver Pedidos</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Ingresos Totales</h5>
+                <p class="card-text">Bs. {{ "%.2f"|format(ingresos_totales) }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

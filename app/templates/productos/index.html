@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Productos - TechBol{% endblock %}
+
+{% block content %}
+<h2>Productos</h2>
+<hr>
+<a href="{{ url_for('productos.nuevo') }}" class="btn btn-primary mb-3">Nuevo Producto</a>
+
+{% if productos %}
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Precio (Bs.)</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for producto in productos %}
+        <tr>
+            <td>{{ producto.id }}</td>
+            <td>{{ producto.nombre }}</td>
+            <td>{{ "%.2f"|format(producto.precio) }}</td>
+            <td>{{ producto.stock }}</td>
+            <td>
+                <a href="{{ url_for('productos.editar', id=producto.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                <form action="{{ url_for('productos.eliminar', id=producto.id) }}" method="POST" class="d-inline"
+                      onsubmit="return confirm('¿Seguro que desea eliminar este producto?')">
+                    <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay productos registrados.</p>
+{% endif %}
+{% endblock %}
